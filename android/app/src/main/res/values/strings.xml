@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Responder NG</string>
+    <string name="disclaimer">⚠️ FOR AUTHORIZED SECURITY TESTING ONLY — Responder poisons LLMNR, NBT-NS and mDNS. It can disrupt the network, including your own uplink. Only use it on networks you own or have explicit written authorization to test.</string>
+</resources>

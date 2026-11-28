@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#FF050A08</color>
+    <color name="panel">#FF0B1512</color>
+    <color name="panel_high">#FF10201B</color>
+    <color name="line">#FF1D3A30</color>
+    <color name="neon">#FF3BFFA9</color>
+    <color name="cyan">#FF52E5FF</color>
+    <color name="violet">#FF9B8CFF</color>
+    <color name="plasma">#FFFF4D9D</color>
+    <color name="danger">#FFFF5C6C</color>
+    <color name="amber">#FFFFC857</color>
+    <color name="mist">#FFE6FFF5</color>
+    <color name="mist_dim">#FF7FA396</color>
+    <color name="ic_launcher_background">#FF06100D</color>
+</resources>

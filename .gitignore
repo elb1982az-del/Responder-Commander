@@ -1,0 +1,22 @@
+# Python artifacts
+*.pyc
+
+# Gradle / Android
+.gradle/
+build/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Signing material — never commit
+android/*.jks
+android/keystore.properties
+
+# Build output
+dist/*.apk
+
+# IDE
+.idea/
+*.iml
+.DS_Store
