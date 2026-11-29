@@ -151,7 +151,14 @@ fun ControlScreen(
             )
             Spacer(Modifier.height(8.dp))
             NeonToggle("Verbose output", state.config.verbose, vm::setVerbose, "Stream every event to the console")
-            NeonToggle("DHCP poisoning", state.config.dhcp, vm::setDhcp, "Inject WPAD in DHCP replies")
+            NeonToggle(
+                "DHCP poisoning",
+                state.config.dhcp && state.config.mode == RunMode.POISON,
+                vm::setDhcp,
+                if (state.config.mode == RunMode.POISON) "Inject WPAD in DHCP replies"
+                else "Active only in POISON mode",
+                enabled = state.config.mode == RunMode.POISON,
+            )
         }
 
         if (poisonOnUplink) {

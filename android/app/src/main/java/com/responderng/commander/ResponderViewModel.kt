@@ -47,15 +47,25 @@ class ResponderViewModel(app: Application) : AndroidViewModel(app) {
 
         val roots = Chroot.detectRoots()
         val current = ResponderRepository.state.value.config
-        val rootPath = current.chrootRoot.ifBlank {
-            roots.firstOrNull() ?: "/data/local/nhsystem/kali-arm64"
+        val savedRoot = current.chrootRoot
+        val rootPath = when {
+            savedRoot.isNotBlank() && Chroot.validateRoot(savedRoot) -> savedRoot
+            roots.isNotEmpty() -> roots.first()
+            savedRoot.isNotBlank() -> savedRoot
+            else -> "/data/local/nhsystem/kali-arm64"
         }
         val chrootOk = Chroot.validateRoot(rootPath)
         val dirs = Chroot.detectResponderDirs(rootPath)
-        val dirPath = current.responderDir.ifBlank {
-            dirs.firstOrNull() ?: "/root/Responder-NG"
+        val savedDir = current.responderDir
+        // Never trust a saved path blindly: a stale/garbage value (e.g. an
+        // error line captured by an older build) must fall back to detection.
+        val dirPath = when {
+            savedDir.isNotBlank() && Chroot.validateResponder(rootPath, savedDir) -> savedDir
+            dirs.isNotEmpty() -> dirs.first()
+            savedDir.isNotBlank() -> savedDir
+            else -> "/root/Responder-NG"
         }
-        val responderOk = dirs.isNotEmpty() || Chroot.validateResponder(rootPath, dirPath)
+        val responderOk = Chroot.validateResponder(rootPath, dirPath)
         val ifaces = Chroot.listIfaces()
         val iface = current.iface.ifBlank {
             ifaces.firstOrNull { it.uplink }?.name ?: ifaces.firstOrNull()?.name ?: "wlan0"
@@ -96,7 +106,7 @@ class ResponderViewModel(app: Application) : AndroidViewModel(app) {
             getApplication(),
             Commands.start(cfg),
             Commands.label(cfg),
-            Commands.stop(),
+            Commands.stop(cfg),
         )
     }
 

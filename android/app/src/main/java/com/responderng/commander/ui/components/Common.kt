@@ -406,13 +406,17 @@ fun NeonToggle(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     hint: String? = null,
+    enabled: Boolean = true,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().clickable { onCheckedChange(!checked) }.padding(vertical = 5.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(enabled = enabled) { onCheckedChange(!checked) }
+            .padding(vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(label, color = Mist, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            Text(label, color = if (enabled) Mist else MistDim, fontSize = 13.sp, fontWeight = FontWeight.Medium)
             if (hint != null) {
                 Text(hint, color = MistDim, fontSize = 10.sp, lineHeight = 14.sp)
             }
@@ -420,6 +424,7 @@ fun NeonToggle(
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
+            enabled = enabled,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = OnNeon,
                 checkedTrackColor = Neon,
